@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Pokémon Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game">
+
+    <header id="hud">
+      <div class="player-info">
+        <div class="name-row">
+          <span id="player-name">Pikachu</span>
+          <span class="level">Lv <span id="player-level">1</span></span>
+        </div>
+        <div class="bar hp">
+          <div id="player-hp-fill" class="bar-fill"></div>
+          <span class="bar-text"><span id="player-hp">40</span> / <span id="player-hp-max">40</span></span>
+        </div>
+        <div class="bar xp">
+          <div id="player-xp-fill" class="bar-fill"></div>
+          <span class="bar-text">XP <span id="player-xp">0</span> / <span id="player-xp-max">10</span></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="arena">
+      <div class="enemy-side">
+        <div class="enemy-info">
+          <div class="name-row">
+            <span id="enemy-name">Caterpie</span>
+            <span class="level">Lv <span id="enemy-level">1</span></span>
+          </div>
+          <div class="bar hp small">
+            <div id="enemy-hp-fill" class="bar-fill"></div>
+          </div>
+        </div>
+        <div id="enemy-sprite" class="sprite enemy"></div>
+      </div>
+
+      <div class="player-side">
+        <div id="player-sprite" class="sprite player"></div>
+      </div>
+
+      <div id="floating-text-layer"></div>
+    </main>
+
+    <section id="log">
+      <p id="log-text">En vild Caterpie dök upp!</p>
+    </section>
+
+    <section id="actions">
+      <button class="action-btn" data-index="0"></button>
+      <button class="action-btn" data-index="1"></button>
+      <button class="action-btn" data-index="2"></button>
+      <button class="action-btn" data-index="3"></button>
+    </section>
+
+    <div id="overlay" class="hidden">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Du vann!</h2>
+        <p id="overlay-text">Pikachu fick 5 XP.</p>
+        <button id="overlay-button">Nästa fight</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
