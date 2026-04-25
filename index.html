@@ -14,8 +14,13 @@
     <header id="hud">
       <div class="player-info">
         <div class="name-row">
-          <span id="player-name">Pikachu</span>
-          <span class="level">Lv <span id="player-level">1</span></span>
+          <span class="name-and-level">
+            <span id="player-name">Pikachu</span>
+            <span class="level">Lv <span id="player-level">1</span></span>
+          </span>
+          <button id="team-btn" class="team-btn" type="button">
+            Mitt lag (<span id="team-count">1</span>)
+          </button>
         </div>
         <div class="bar hp">
           <div id="player-hp-fill" class="bar-fill"></div>
@@ -63,8 +68,20 @@
     <div id="overlay" class="hidden">
       <div class="overlay-card">
         <h2 id="overlay-title">Du vann!</h2>
+        <div id="overlay-sprite" class="overlay-sprite"></div>
         <p id="overlay-text">Pikachu fick 5 XP.</p>
-        <button id="overlay-button">Nästa fight</button>
+        <div class="overlay-actions">
+          <button id="overlay-button" class="primary-btn" type="button">Nästa fight</button>
+          <button id="overlay-team-button" class="secondary-btn hidden" type="button">Mitt lag</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="team-overlay" class="hidden">
+      <div class="overlay-card team-card">
+        <h2>Mitt lag</h2>
+        <div id="team-list"></div>
+        <button id="team-close" class="secondary-btn" type="button">Stäng</button>
       </div>
     </div>
 

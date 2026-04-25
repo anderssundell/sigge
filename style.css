@@ -41,6 +41,13 @@ html, body {
   align-items: center;
   font-weight: 700;
   font-size: 16px;
+  gap: 8px;
+}
+
+.name-and-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .level {
@@ -315,3 +322,158 @@ html, body {
 }
 
 .sprite.evolving { animation: evolve 2s ease; }
+
+/* Mitt-lag-knapp i HUD */
+.team-btn {
+  background: rgba(255, 203, 5, 0.18);
+  border: 2px solid #ffcb05;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.team-btn:active { transform: scale(0.96); }
+.team-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Team-overlay */
+#team-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  animation: fadeIn 0.2s;
+}
+
+#team-overlay.hidden { display: none; }
+
+.team-card {
+  width: 90%;
+  max-width: 380px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.team-member.active {
+  border-color: #ffcb05;
+  background: rgba(255, 203, 5, 0.15);
+}
+
+.member-sprite {
+  width: 56px;
+  height: 56px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.member-info strong { font-size: 15px; }
+.member-info span { font-size: 11px; opacity: 0.8; }
+.member-xp { color: #93c5fd; }
+
+.member-pick {
+  background: #ffcb05;
+  color: #2a2a2a;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.member-pick:active { transform: scale(0.94); }
+
+.team-member.active .member-pick {
+  background: #444;
+  color: #aaa;
+  pointer-events: none;
+}
+
+/* Overlay-spritebild */
+.overlay-sprite {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 10px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Overlay knappar */
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.primary-btn {
+  background: #ffcb05;
+  color: #2a2a2a;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+}
+
+.primary-btn:active { transform: scale(0.96); }
+
+.secondary-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.secondary-btn:active { transform: scale(0.96); }
+
+.hidden { display: none !important; }
